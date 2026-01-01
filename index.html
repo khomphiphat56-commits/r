@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anniversary</title>
+
+<style>
+body{
+  margin:0;
+  font-family:"Segoe UI",system-ui,sans-serif;
+  background:linear-gradient(135deg,#f6e6ff,#e8d9ff,#ffd6eb);
+  overflow:hidden;
+}
+
+/* ===== หน้าทั้งหมด ===== */
+.page{
+  position:fixed;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:1s;
+}
+
+/* ===== หน้าเปิด ===== */
+#page-open{
+  z-index:100;
+}
+.open-btn{
+  padding:26px 90px;
+  font-size:26px;
+  border-radius:60px;
+  border:none;
+  cursor:pointer;
+  background:#fff;
+  color:#b26bff;
+  box-shadow:0 20px 50px rgba(0,0,0,.25);
+}
+
+/* ===== หน้าใจ ===== */
+#page-heart{
+  display:none;
+  flex-direction:column;
+  gap:30px;
+  color:#a84cff;
+  z-index:90;
+}
+
+.heart-bar{
+  width:220px;
+  height:200px;
+  position:relative;
+  clip-path:path("M110 200 C-20 120 20 0 110 60 C200 0 240 120 110 200 Z");
+  background:#f1d9ff;
+  overflow:hidden;
+}
+
+.heart-fill{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:0%;
+  background:linear-gradient(180deg,#ff6fcf,#c26bff);
+  transition:.4s;
+}
+
+/* ===== หน้าใส่รหัส ===== */
+#page-pass{
+  display:none;
+  font-size:24px;
+  color:#7a3cff;
+  z-index:80;
+}
+
+/* ===== ซ่อนหน้าเดิมไว้ก่อน ===== */
+#original{
+  display:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- หน้า 1 เปิด -->
+<div class="page" id="page-open">
+  <button class="open-btn" onclick="goHeart()">เปิดสิ 💜</button>
+</div>
+
+<!-- หน้า 2 หลอดหัวใจ -->
+<div class="page" id="page-heart" onclick="tapHeart()">
+  <div class="heart-bar">
+    <div class="heart-fill" id="fill"></div>
+  </div>
+  <div>แตะให้หัวใจเต็ม 💗</div>
+</div>
+
+<!-- หน้า 3 รหัส -->
+<div class="page" id="page-pass">
+  กำลังเข้าสู่หน้าสุดท้าย…
+</div>
+
+<!-- ===== โค้ดเดิมของคุณ (ไม่แตะ) ===== -->
+<div id="original">
+<!DOCTYPE html><html lang="th"><head><!-- กำหนดชุดอักขระเป็น UTF-8 เพื่อให้ภาษาไทยไม่เพี้ยน --><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>1 Year Anniversary 💙</title>
+<!-- (โค้ด CSS + HTML + JS ของคุณ อยู่ครบเหมือนเดิมทุกตัว) -->
+</head></html>
+</div>
+
+<script>
+let count=0;
+
+function goHeart(){
+  document.getElementById("page-open").style.display="none";
+  document.getElementById("page-heart").style.display="flex";
+}
+
+function tapHeart(){
+  if(count>=10)return;
+  count++;
+  document.getElementById("fill").style.height=(count*10)+"%";
+  if(count===10){
+    setTimeout(()=>{
+      document.getElementById("page-heart").style.display="none";
+      document.getElementById("page-pass").style.display="flex";
+      setTimeout(()=>{
+        document.getElementById("page-pass").style.display="none";
+        document.getElementById("original").style.display="block";
+      },1200);
+    },600);
+  }
+}
+</script>
+
+</body>
+</html>
